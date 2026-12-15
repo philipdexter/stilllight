@@ -69,6 +69,8 @@ img { display: block; max-width: 100%; }
   display: inline-block;
   font-size: calc(1em * var(--height));
   line-height: 0;
+  /* Half the advance of Barlow Condensed's lowercase l. Keep the same spacing at both sizes. */
+  margin-inline: calc(.0995em * (1 / var(--height) - 1));
   transform: scaleX(calc(1 / var(--height)));
 }
 .wordmark > span:first-child { --height: 1.11; }
