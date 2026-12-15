@@ -67,10 +67,12 @@ img { display: block; max-width: 100%; }
 .wordmark { letter-spacing: -.025em; }
 .wordmark > span {
   display: inline-block;
-  transform-origin: center 78%;
+  font-size: calc(1em * var(--height));
+  line-height: 0;
+  transform: scaleX(calc(1 / var(--height)));
 }
-.wordmark > span:first-child { transform: scaleY(1.11); }
-.wordmark > span:last-child { transform: scaleY(.88); }
+.wordmark > span:first-child { --height: 1.11; }
+.wordmark > span:last-child { --height: .88; }
 
 .site-header nav {
   display: flex;
