@@ -49,19 +49,12 @@ img { display: block; max-width: 100%; }
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: .55rem;
-  font: 600 2.2rem/1 var(--display);
+  min-height: 44px;
+  color: #c4cfc7;
+  font: 700 .8125rem / 1.4 Menlo, Monaco, Consolas, monospace;
+  letter-spacing: .12em;
   text-decoration: none;
-}
-
-.brand-mark {
-  width: .89rem;
-  aspect-ratio: 1;
-  flex: none;
-  border: 1px solid var(--accent);
-  border-radius: 50%;
-  background: linear-gradient(90deg, var(--accent) 50%, transparent 50%);
-  transform: rotate(-30deg);
+  white-space: nowrap;
 }
 
 .wordmark { letter-spacing: -.025em; }
@@ -144,4 +137,8 @@ h1, h2 {
   .shell { width: min(100% - 2rem, 34rem); }
   .site-header { min-height: 4.25rem; }
   .hero h1 { font-size: clamp(4.35rem, 15vw, 7rem); }
+}
+
+@media (max-width: 23rem) {
+  .site-header { flex-wrap: wrap; column-gap: .75rem; row-gap: 0; }
 }
