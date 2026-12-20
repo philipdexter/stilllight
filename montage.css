@@ -1,0 +1,204 @@
+.montage-page {
+  min-height: 100svh;
+  background: #100e0d;
+}
+
+.montage-intro {
+  position: relative;
+  z-index: 4;
+  padding-block: clamp(1.1rem, 1.8vw, 1.65rem) .3rem;
+}
+
+.montage-intro h1 { font-size: clamp(4.5rem, 8.5vw, 7.7rem); }
+.montage-intro p {
+  max-width: 60ch;
+  margin: .95rem auto .3rem;
+  color: #bfb3a0;
+  font-size: clamp(.74rem, 2.8vw, .92rem);
+  text-wrap: balance;
+}
+.montage-intro .store-link {
+  margin: .6rem 0 .45rem;
+  border-radius: .5rem;
+}
+
+.memory-montage {
+  --primary-width: clamp(24rem, 44vw, 40rem);
+  --flight-width: clamp(13rem, 25vw, 24rem);
+  width: 100%;
+  max-width: 100rem;
+  height: calc(var(--primary-width) * .75 + 2.6rem);
+  margin: 0 auto;
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 50% 49%, #28324650 0%, #1c1a18 40%, transparent 76%);
+}
+
+.memory-montage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  background: linear-gradient(90deg, #100e0d 0%, transparent 6%, transparent 94%, #100e0d 100%);
+}
+
+.blue-memory,
+.memory-plane,
+.memory-flight-card {
+  position: absolute;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: .2rem;
+  background: #12100f;
+  box-shadow: 0 1.3rem 3.8rem #0009;
+}
+
+.blue-memory {
+  width: var(--primary-width);
+  z-index: 3;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border: 1px solid #9faab332;
+  box-shadow: 0 2rem 5rem #000b, 0 0 4rem #526b9220;
+}
+.blue-memory video,
+.memory-flight-card video,
+.memory-plane img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.memory-plane {
+  z-index: 2;
+  width: var(--width);
+  left: var(--left);
+  top: var(--top);
+  transform: translate(-50%, -50%) rotate(var(--tilt));
+  filter: brightness(var(--light));
+  opacity: var(--opacity);
+  border: 1px solid #ead8ba20;
+}
+
+.montage-script .memory-montage:not([data-animating]):not([data-settled]) :is(.blue-memory, .memory-plane) {
+  opacity: 0;
+}
+
+.memory-rain {
+  --left: 10%; --top: 65%; --width: clamp(8rem, 16vw, 15rem);
+  --tilt: -10deg; --light: .77; --opacity: .86;
+  --delay: .06s;
+  --start-x: -6vw; --start-y: 4vh;
+  --exit-x: -91vw; --exit-y: 35vh; --flight-angle: -12deg;
+}
+.memory-lake {
+  --left: 21%; --top: 27%; --width: clamp(12rem, 20vw, 18rem);
+  --tilt: 7deg; --light: .83; --opacity: .98;
+  --delay: .43s;
+  --start-x: 7vw; --start-y: -7vh;
+  --exit-x: 89vw; --exit-y: -37vh; --flight-angle: 11deg;
+}
+.memory-bike {
+  --left: 79%; --top: 21%; --width: clamp(9rem, 18vw, 17rem);
+  --tilt: -6deg; --light: .9; --opacity: .9;
+  --delay: .82s;
+  --start-x: -3vw; --start-y: -5vh;
+  --exit-x: -83vw; --exit-y: -35vh; --flight-angle: -7deg;
+}
+.memory-candle {
+  --left: 91%; --top: 65%; --width: clamp(8rem, 16vw, 15rem);
+  --tilt: 9deg; --light: .9; --opacity: .96;
+  --delay: 1.22s;
+  --start-x: 5vw; --start-y: 7vh;
+  --exit-x: 86vw; --exit-y: 36vh; --flight-angle: 7deg;
+}
+.memory-kitchen {
+  --left: 76%; --top: 77%; --width: clamp(9rem, 18vw, 17rem);
+  --tilt: -7deg; --light: .77; --opacity: .91;
+  --delay: 1.63s;
+  --start-x: 1vw; --start-y: -9vh;
+  --exit-x: 42vw; --exit-y: -83vh; --flight-angle: 9deg;
+}
+
+.memory-flight {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  visibility: hidden;
+}
+.memory-flight-card {
+  width: var(--flight-width);
+  left: 50%;
+  top: 50%;
+  opacity: 0;
+  border: 1px solid #e8d6b846;
+  will-change: transform, opacity;
+}
+
+.memory-montage[data-animating] .blue-memory {
+  animation: blue-reveal 2.45s cubic-bezier(.18,.68,.24,1) both;
+}
+.memory-montage[data-animating] .memory-plane {
+  animation: memory-settle 1.1s cubic-bezier(.21,.6,.22,1) both;
+  animation-delay: calc(var(--delay) + 2.45s);
+}
+.memory-montage[data-animating] .memory-flight { visibility: visible; }
+.memory-montage[data-animating] .memory-flight-card {
+  animation: memory-pass 2.65s linear both;
+  animation-delay: var(--delay);
+}
+
+@keyframes blue-reveal {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.70); filter: brightness(.6) blur(4px); }
+  24% { opacity: .64; transform: translate(-50%, -50%) scale(.9); filter: brightness(.84) blur(1px); }
+  65% { opacity: 1; transform: translate(-50%, -50%) scale(1.025); filter: brightness(1) blur(0); }
+  100% { opacity: 1; transform: translate(-50%, -50%) scale(1); filter: brightness(1); }
+}
+
+@keyframes memory-pass {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate(var(--start-x), var(--start-y)) rotate(0) scale(.25);
+  }
+  9% { opacity: 1; }
+  84% { opacity: 1; }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate(var(--exit-x), var(--exit-y)) rotate(calc(var(--flight-angle) * 1.7)) scale(2.8);
+  }
+}
+
+@keyframes memory-settle {
+  0% { opacity: 0; transform: translate(-50%, -50%) rotate(calc(var(--tilt) + 5deg)) scale(.83); filter: brightness(.45) blur(3px); }
+  100% { opacity: var(--opacity); transform: translate(-50%, -50%) rotate(var(--tilt)) scale(1); filter: brightness(var(--light)) blur(0); }
+}
+
+@media (max-width: 48rem) {
+  .montage-intro h1 { font-size: clamp(4.35rem, 15vw, 6.5rem); }
+  .memory-montage {
+    --primary-width: min(81vw, 27rem);
+    --flight-width: min(58vw, 17rem);
+    height: calc(var(--primary-width) * .75 + 11.2rem);
+  }
+  .memory-rain { --left: 12%; --top: 24%; --width: 36vw; --exit-x: -116vw; }
+  .memory-lake { --left: 35%; --top: 12%; --width: 41vw; --exit-x: 112vw; }
+  .memory-bike { --left: 87%; --top: 23%; --width: 36vw; --exit-x: -118vw; }
+  .memory-candle { --left: 19%; --top: 84%; --width: 35vw; --exit-x: 118vw; }
+  .memory-kitchen { --left: 71%; --top: 85%; --width: 39vw; --exit-x: 80vw; }
+  .memory-montage::after { background: linear-gradient(90deg, #100e0d 0%, transparent 3%, transparent 97%, #100e0d 100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .montage-script .memory-montage:not([data-animating]):not([data-settled]) :is(.blue-memory, .memory-plane) {
+    opacity: 1;
+  }
+  .memory-montage[data-animating] .blue-memory,
+  .memory-montage[data-animating] .memory-plane,
+  .memory-montage[data-animating] .memory-flight-card { animation: none; }
+  .memory-montage[data-animating] .memory-flight { visibility: hidden; }
+}
