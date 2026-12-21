@@ -5,6 +5,38 @@ const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const timers = new Set();
 let started = false;
 
+function shuffleMemories() {
+  const slots = memories.map(card => [...card.classList].find(name => name !== "memory-plane"));
+  const shuffled = [...slots];
+  for (let index = shuffled.length - 1; index > 0; index--) {
+    const other = Math.floor(Math.random() * (index + 1));
+    [shuffled[index], shuffled[other]] = [shuffled[other], shuffled[index]];
+  }
+
+  const key = "stilllight-memory-layout";
+  let previous = slots.join(",");
+  try {
+    previous = sessionStorage.getItem(key) || previous;
+  } catch {
+    // The shuffle still works when browser storage is unavailable.
+  }
+  if (shuffled.join(",") === previous) shuffled.push(shuffled.shift());
+  try {
+    sessionStorage.setItem(key, shuffled.join(","));
+  } catch {
+    // Each page load still generates a random arrangement.
+  }
+
+  memories.forEach((card, index) => {
+    card.classList.remove(slots[index]);
+    card.classList.add(shuffled[index]);
+    card.style.setProperty("--offset-x", `${(Math.random() * 4 - 2).toFixed(2)}%`);
+    card.style.setProperty("--offset-y", `${(Math.random() * 5 - 2.5).toFixed(2)}%`);
+  });
+}
+
+shuffleMemories();
+
 function schedule(callback, delay) {
   const timer = setTimeout(() => {
     timers.delete(timer);
