@@ -30,7 +30,7 @@
   height: calc(var(--primary-width) * .75 + 2.6rem);
   margin: 0 auto;
   position: relative;
-  overflow: clip;
+  overflow: clip visible;
   isolation: isolate;
   background: radial-gradient(ellipse at 50% 49%, #28324650 0%, #1c1a18 40%, transparent 76%);
 }

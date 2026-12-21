@@ -188,7 +188,6 @@ h1, h2 {
 
 .site-header nav { margin-left: auto; }
 
-@media (max-width: 46rem) {
-  .site-header { flex-wrap: wrap; padding-block: .35rem .65rem; }
-  .site-header .appearance-switch { margin-inline: auto; }
+@media (max-width: 48rem), (hover: none) and (pointer: coarse) {
+  .appearance-switch { display: none; }
 }
