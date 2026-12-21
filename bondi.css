@@ -154,28 +154,44 @@
 [data-appearance="bondi"] .store-link img { border-radius: .5rem; }
 [data-appearance="bondi"] .store-link:hover { filter: brightness(1.08); }
 
-/* The center video has the recessed bezel of the app's live viewfinder. */
+/* Each viewfinder sits inside a recessed opening in the translucent casing. */
 [data-appearance="bondi"] .memory-montage {
   width: min(100% - 1.5rem, 100rem);
-  background: radial-gradient(ellipse at 50% 50%, #064b6240, transparent 70%);
+  background: transparent;
   margin-bottom: 1.2rem;
 }
 [data-appearance="bondi"] .memory-montage::after { background: none; }
-[data-appearance="bondi"] .blue-memory {
-  border: clamp(4px, .7vw, 8px) solid #d6f2ec;
-  border-top-color: #133a43;
-  border-left-color: #60878b;
-  border-right-color: #98c2c3;
-  border-radius: clamp(.85rem, 2vw, 1.6rem);
-  box-shadow: 0 .4rem 1rem #00425366, 0 0 0 1px #00415388, inset 0 0 0 1px #0006;
+[data-appearance="bondi"] :is(.blue-memory, .memory-plane, .memory-flight-card) {
+  --rim: clamp(5px, .7vw, 11px);
+  --corner: clamp(.85rem, 1.7vw, 1.4rem);
+  border: 1px solid #08738680;
+  border-radius: var(--corner);
+  padding: var(--rim);
+  background: linear-gradient(155deg, #006274b8 0%, #159caaa8 40%, #49c9cfb0 67%, #b4f8efc9 100%);
+  box-shadow:
+    0 1px 1px #b3fffac9,
+    0 -1px 1px #00657980,
+    inset 0 3px 4px #0044568c,
+    inset 2px 0 3px #046b7b73,
+    inset 0 -2px 3px #d6fff5c9;
 }
-[data-appearance="bondi"] .memory-plane,
-[data-appearance="bondi"] .memory-flight-card {
-  border: 3px solid #baf2f1;
-  border-top-color: #e7ffff;
-  border-bottom-color: #3b929e;
-  border-radius: .65rem;
-  box-shadow: 0 .5rem 1.2rem #00455288;
+[data-appearance="bondi"] .blue-memory {
+  --rim: clamp(8px, 1vw, 15px);
+  --corner: clamp(1.05rem, 2.2vw, 1.85rem);
+}
+[data-appearance="bondi"] :is(.blue-memory, .memory-plane, .memory-flight-card) :is(video, img) {
+  border-radius: max(4px, calc(var(--corner) - var(--rim)));
+}
+/* The shadow falls into the screen opening, with a turquoise highlight along its lower lip. */
+[data-appearance="bondi"] :is(.blue-memory, .memory-plane, .memory-flight-card)::after {
+  content: "";
+  position: absolute;
+  inset: var(--rim);
+  border-radius: max(4px, calc(var(--corner) - var(--rim)));
+  border: 1px solid #003d4a9c;
+  border-bottom-color: #b7f5e98c;
+  box-shadow: inset 0 3px 6px #002b39a8, inset 2px 0 5px #003d4a75, inset 0 -1px 2px #c5fdf45e;
+  pointer-events: none;
 }
 
 [data-appearance="bondi"] .prose {
