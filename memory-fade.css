@@ -5,6 +5,11 @@
   object-fit: cover;
 }
 
+.memory-plane {
+  left: calc(var(--left) + var(--offset-x, 0%));
+  top: calc(var(--top) + var(--offset-y, 0%));
+}
+
 .memory-montage[data-animating] .memory-plane {
   animation: memory-emerge 2.8s cubic-bezier(.2, .65, .25, 1) both;
   animation-delay: calc(var(--delay) + .4s);
@@ -14,15 +19,15 @@
 @keyframes memory-emerge {
   from {
     opacity: 0;
-    left: clamp(40%, var(--left), 60%);
-    top: clamp(38%, var(--top), 62%);
+    left: clamp(40%, calc(var(--left) + var(--offset-x, 0%)), 60%);
+    top: clamp(38%, calc(var(--top) + var(--offset-y, 0%)), 62%);
     transform: translate(-50%, -50%) rotate(calc(var(--tilt) * .25)) scale(.48);
     filter: brightness(.55);
   }
   to {
     opacity: var(--opacity);
-    left: var(--left);
-    top: var(--top);
+    left: calc(var(--left) + var(--offset-x, 0%));
+    top: calc(var(--top) + var(--offset-y, 0%));
     transform: translate(-50%, -50%) rotate(var(--tilt)) scale(1);
     filter: brightness(var(--light));
   }
