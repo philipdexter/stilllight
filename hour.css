@@ -1,0 +1,45 @@
+/* Hour uses the same twilight photograph, cool glass and colors as the app. */
+:root[data-appearance="hour"] {
+  color-scheme: dark;
+  --ink: #111726;
+  --paper: #e8ebf7;
+  --accent: #adc2f0;
+  --muted: #b8bacf;
+  --line: rgb(173 194 240 / 28%);
+  --glass: rgb(74 87 122 / 38%);
+  --glass-edge: var(--line);
+  background: var(--ink);
+}
+
+[data-appearance="hour"] body {
+  min-height: 100svh;
+  background:
+    linear-gradient(rgb(28 41 71 / 52%), rgb(33 43 77 / 18%) 45%, rgb(17 23 38 / 84%)),
+    url("assets/hour-background.png") center / cover no-repeat;
+  background-attachment: fixed;
+}
+
+[data-appearance="hour"] .site-header nav a:hover,
+[data-appearance="hour"] .appearance-switch button:hover { background: rgb(74 87 122 / 65%); }
+[data-appearance="hour"] .site-header nav a[aria-current="page"],
+[data-appearance="hour"] .appearance-switch button[aria-pressed="true"] {
+  background: #4d6394;
+  border-color: rgb(173 194 240 / 80%);
+  color: white;
+}
+[data-appearance="hour"] .appearance-switch {
+  background: var(--glass);
+  border-color: var(--glass-edge);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+[data-appearance="hour"] :is(.blue-memory, .memory-plane, .memory-flight-card) {
+  border-color: var(--line);
+  box-shadow: 0 .65rem 2rem rgb(0 0 0 / 35%);
+}
+[data-appearance="hour"] .blue-memory { box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 45%); }
+[data-appearance="hour"] .prose {
+  background: rgb(17 23 38 / 65%);
+  border-color: var(--line);
+}

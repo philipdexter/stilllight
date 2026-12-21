@@ -1,5 +1,5 @@
-/* Shared translucent typography and controls for bluuue and Frrrut. */
-:root:is([data-appearance="bondi"], [data-appearance="frrrut"]) {
+/* Shared translucent typography and controls for Blllue, Frrrut and Hour. */
+:root:is([data-appearance="bondi"], [data-appearance="frrrut"], [data-appearance="hour"]) {
   color-scheme: light;
   --ink: #d1f0f5;
   --paper: #0a3d4d;
@@ -14,23 +14,61 @@
   font-weight: 400;
 }
 
-[data-appearance="bondi"] body {
-  min-height: 100svh;
-  background:
-    radial-gradient(ellipse at top right, rgb(255 255 255 / 65%), transparent 48%),
-    linear-gradient(135deg, #f0fcff, #bdebf2 52%, #6bc2d9);
-  background-attachment: fixed;
+:root[data-appearance="bondi"] {
+  --ink: #abe0e6;
+  --accent: #05596e;
+  --line: rgb(31 110 125 / 35%);
+  background: #2ea8b8;
 }
 
-:is([data-appearance="bondi"], [data-appearance="frrrut"]) .brand {
+[data-appearance="bondi"] body {
+  min-height: 100svh;
+  background: transparent;
+  isolation: isolate;
+}
+
+[data-appearance="bondi"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(135deg, rgb(191 250 250 / 24%), rgb(97 210 219 / 8%) 50%, rgb(166 240 242 / 20%)),
+    url("assets/bondi-circuitry.jpg") center / cover no-repeat;
+  pointer-events: none;
+}
+
+@media (orientation: landscape) {
+  [data-appearance="bondi"] body::before {
+    inset: 50% auto auto 50%;
+    width: 100vh;
+    height: 100vw;
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+}
+
+[data-appearance="bondi"] body::after {
+  content: "";
+  position: fixed;
+  z-index: 8;
+  inset: .35rem;
+  border: 2px solid rgb(230 255 255 / 65%);
+  border-bottom-color: #087c8b99;
+  border-right-color: #087c8b77;
+  border-radius: clamp(1.25rem, 3vw, 2.5rem);
+  box-shadow: inset 0 0 0 4px #00647828, 0 0 0 2px #94f5f330;
+  pointer-events: none;
+}
+
+:is([data-appearance="bondi"], [data-appearance="frrrut"], [data-appearance="hour"]) .brand {
   color: var(--paper);
   font-family: var(--display);
   font-weight: 600;
   letter-spacing: .075em;
 }
-:is([data-appearance="bondi"], [data-appearance="frrrut"]) .site-header nav { gap: .55rem; }
-:is([data-appearance="bondi"], [data-appearance="frrrut"]) .site-header nav a,
-:is([data-appearance="bondi"], [data-appearance="frrrut"]) .appearance-switch button {
+:is([data-appearance="bondi"], [data-appearance="frrrut"], [data-appearance="hour"]) .site-header nav { gap: .55rem; }
+:is([data-appearance="bondi"], [data-appearance="frrrut"], [data-appearance="hour"]) .site-header nav a,
+:is([data-appearance="bondi"], [data-appearance="frrrut"], [data-appearance="hour"]) .appearance-switch button {
   justify-content: center;
   color: var(--paper);
   background: var(--glass);
@@ -43,36 +81,36 @@
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
 }
-:is([data-appearance="bondi"], [data-appearance="frrrut"]) .site-header nav a:hover,
-:is([data-appearance="bondi"], [data-appearance="frrrut"]) .appearance-switch button:hover { background: rgb(255 255 255 / 70%); }
-:is([data-appearance="bondi"], [data-appearance="frrrut"]) .site-header nav a[aria-current="page"],
-:is([data-appearance="bondi"], [data-appearance="frrrut"]) .appearance-switch button[aria-pressed="true"] {
+:is([data-appearance="bondi"], [data-appearance="frrrut"], [data-appearance="hour"]) .site-header nav a:hover,
+:is([data-appearance="bondi"], [data-appearance="frrrut"], [data-appearance="hour"]) .appearance-switch button:hover { background: rgb(255 255 255 / 70%); }
+:is([data-appearance="bondi"], [data-appearance="frrrut"], [data-appearance="hour"]) .site-header nav a[aria-current="page"],
+:is([data-appearance="bondi"], [data-appearance="frrrut"], [data-appearance="hour"]) .appearance-switch button[aria-pressed="true"] {
   background: var(--accent);
   color: white;
   border-color: rgb(255 255 255 / 35%);
 }
-:is([data-appearance="bondi"], [data-appearance="frrrut"]) .appearance-switch {
+:is([data-appearance="bondi"], [data-appearance="frrrut"], [data-appearance="hour"]) .appearance-switch {
   gap: .25rem;
   border: 1px solid var(--glass-edge);
   border-radius: .85rem;
   background: rgb(255 255 255 / 20%);
   padding: .25rem;
 }
-:is([data-appearance="bondi"], [data-appearance="frrrut"]) :is(a, button):focus-visible { outline-color: var(--accent); }
+:is([data-appearance="bondi"], [data-appearance="frrrut"], [data-appearance="hour"]) :is(a, button):focus-visible { outline-color: var(--accent); }
 
-:is([data-appearance="bondi"], [data-appearance="frrrut"]) .hero {
+:is([data-appearance="bondi"], [data-appearance="frrrut"], [data-appearance="hour"]) .hero {
   padding-block: clamp(1.65rem, 4vw, 3.2rem) .5rem;
 }
-:is([data-appearance="bondi"], [data-appearance="frrrut"]) .hero h1 {
+:is([data-appearance="bondi"], [data-appearance="frrrut"], [data-appearance="hour"]) .hero h1 {
   font-size: clamp(3.2rem, 8.6vw, 7rem);
   font-weight: 600;
   line-height: 1.02;
   letter-spacing: -.03em;
 }
-:is([data-appearance="bondi"], [data-appearance="frrrut"]) .hero h1 > .wordmark {
+:is([data-appearance="bondi"], [data-appearance="frrrut"], [data-appearance="hour"]) .hero h1 > .wordmark {
   font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
 }
-:is([data-appearance="bondi"], [data-appearance="frrrut"]) .hero-subtitle {
+:is([data-appearance="bondi"], [data-appearance="frrrut"], [data-appearance="hour"]) .hero-subtitle {
   color: var(--accent);
   font-weight: 500;
   font-size: clamp(.85rem, 2vw, 1.25rem);
@@ -80,30 +118,32 @@
   margin-top: .5em;
   text-transform: none;
 }
-:is([data-appearance="bondi"], [data-appearance="frrrut"]) .montage-intro p {
+:is([data-appearance="bondi"], [data-appearance="frrrut"], [data-appearance="hour"]) .montage-intro p {
   color: var(--muted);
   font-size: clamp(.95rem, 2.8vw, 1.1rem);
   margin-top: .85rem;
 }
-:is([data-appearance="bondi"], [data-appearance="frrrut"]) .store-link { border-radius: .5rem; }
-:is([data-appearance="bondi"], [data-appearance="frrrut"]) .store-link:hover { opacity: .8; }
+[data-appearance="bondi"] :is(.hero-subtitle, .montage-intro p) { color: var(--paper); }
 
-:is([data-appearance="bondi"], [data-appearance="frrrut"]) .memory-montage {
+:is([data-appearance="bondi"], [data-appearance="frrrut"], [data-appearance="hour"]) .store-link { border-radius: .5rem; }
+:is([data-appearance="bondi"], [data-appearance="frrrut"], [data-appearance="hour"]) .store-link:hover { opacity: .8; }
+
+:is([data-appearance="bondi"], [data-appearance="frrrut"], [data-appearance="hour"]) .memory-montage {
   width: min(100% - 1.5rem, 100rem);
   background: transparent;
   margin-bottom: 1.2rem;
 }
-:is([data-appearance="bondi"], [data-appearance="frrrut"]) .memory-montage::after { background: none; }
-:is([data-appearance="bondi"], [data-appearance="frrrut"]) :is(.blue-memory, .memory-plane, .memory-flight-card) {
+:is([data-appearance="bondi"], [data-appearance="frrrut"], [data-appearance="hour"]) .memory-montage::after { background: none; }
+:is([data-appearance="bondi"], [data-appearance="frrrut"], [data-appearance="hour"]) :is(.blue-memory, .memory-plane, .memory-flight-card) {
   border: 1px solid rgb(255 255 255 / 55%);
   border-radius: clamp(.65rem, 1.2vw, .875rem);
   box-shadow: 0 .65rem 2rem rgb(10 61 77 / 15%);
 }
-:is([data-appearance="bondi"], [data-appearance="frrrut"]) .blue-memory {
+:is([data-appearance="bondi"], [data-appearance="frrrut"], [data-appearance="hour"]) .blue-memory {
   box-shadow: 0 1rem 2.5rem rgb(10 61 77 / 18%);
 }
 
-:is([data-appearance="bondi"], [data-appearance="frrrut"]) .prose {
+:is([data-appearance="bondi"], [data-appearance="frrrut"], [data-appearance="hour"]) .prose {
   margin-block: 2rem;
   padding: clamp(1.25rem, 5vw, 3rem);
   background: rgb(255 255 255 / 46%);
@@ -112,5 +152,5 @@
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
 }
-:is([data-appearance="bondi"], [data-appearance="frrrut"]) .prose h1 { font-weight: 600; }
-:is([data-appearance="bondi"], [data-appearance="frrrut"]) .prose h2 { font-weight: 600; }
+:is([data-appearance="bondi"], [data-appearance="frrrut"], [data-appearance="hour"]) .prose h1 { font-weight: 600; }
+:is([data-appearance="bondi"], [data-appearance="frrrut"], [data-appearance="hour"]) .prose h2 { font-weight: 600; }

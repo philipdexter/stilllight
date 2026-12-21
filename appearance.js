@@ -4,8 +4,9 @@
   const mobile = matchMedia("(max-width: 48rem), (hover: none) and (pointer: coarse)");
   const themeColors = {
     modern: "#100e0d",
-    bondi: "#d1f0f5",
-    frrrut: "#87d6ff"
+    bondi: "#2ea8b8",
+    frrrut: "#87d6ff",
+    hour: "#111726"
   };
   let preference = "modern";
 
