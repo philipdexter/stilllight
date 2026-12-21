@@ -20,7 +20,7 @@
       const appearance = mobile.matches ? "modern" : preference;
       root.dataset.appearance = appearance;
       switcher.hidden = mobile.matches;
-      themeColor.content = appearance === "bondi" ? "#2ea8b8" : "#100e0d";
+      themeColor.content = appearance === "bondi" ? "#d1f0f5" : "#100e0d";
       buttons.forEach(button => {
         button.setAttribute("aria-pressed", String(button.dataset.appearanceChoice === appearance));
       });

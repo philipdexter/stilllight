@@ -1,113 +1,74 @@
-/* The Bondi Blue skin uses the same circuit-board artwork and colors as the iOS app. */
+/* Bondi Blue follows the translucent colors and controls of the iOS app. */
 :root[data-appearance="bondi"] {
   color-scheme: light;
-  --ink: #abe0e6;
+  --ink: #d1f0f5;
   --paper: #0a3d4d;
-  --accent: #05596e;
-  --muted: #164b59;
-  --line: rgb(31 110 125 / 35%);
-  --display: "Avenir Next", Avenir, "Trebuchet MS", system-ui, sans-serif;
+  --accent: #086180;
+  --muted: #295c6b;
+  --line: rgb(31 110 125 / 18%);
+  --display: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --mono: var(--display);
-  --key: linear-gradient(#fff 0%, #c7f0f2 24%, #7bc5d1 72%, #e3faf7 100%);
-  --key-active: linear-gradient(#65d2de 0%, #08768c 47%, #05637c 65%, #2199b0 100%);
-  --key-edge: inset 0 2px 2px #fff, inset 0 -2px 0 #35b5c5, 0 3px 0 #159eaf, 0 5px 8px #07576655;
-  background: #2ea8b8;
+  --glass: rgb(255 255 255 / 46%);
+  --glass-edge: rgb(255 255 255 / 65%);
+  background: #d1f0f5;
+  font-weight: 400;
 }
 
 [data-appearance="bondi"] body {
   min-height: 100svh;
-  background: transparent;
-  isolation: isolate;
-}
-
-[data-appearance="bondi"] body::before {
-  content: "";
-  position: fixed;
-  z-index: -1;
-  inset: 0;
   background:
-    linear-gradient(135deg, rgb(191 250 250 / 24%), rgb(97 210 219 / 8%) 50%, rgb(166 240 242 / 20%)),
-    url("assets/bondi-circuitry.jpg") center / cover no-repeat;
-  pointer-events: none;
+    radial-gradient(ellipse at top right, rgb(255 255 255 / 65%), transparent 48%),
+    linear-gradient(135deg, #f0fcff, #bdebf2 52%, #6bc2d9);
+  background-attachment: fixed;
 }
 
-/* Turn the app's portrait casing sideways on landscape screens. */
-@media (orientation: landscape) {
-  [data-appearance="bondi"] body::before {
-    inset: 50% auto auto 50%;
-    width: 100vh;
-    height: 100vw;
-    transform: translate(-50%, -50%) rotate(90deg);
-  }
-}
-
-[data-appearance="bondi"] body::after {
-  content: "";
-  position: fixed;
-  z-index: 8;
-  inset: .35rem;
-  border: 2px solid rgb(230 255 255 / 65%);
-  border-bottom-color: #087c8b99;
-  border-right-color: #087c8b77;
-  border-radius: clamp(1.25rem, 3vw, 2.5rem);
-  box-shadow: inset 0 0 0 4px #00647828, 0 0 0 2px #94f5f330;
-  pointer-events: none;
-}
-
-[data-appearance="bondi"] .site-header {
-  border-bottom: 1px solid #ddffff66;
-  min-height: 5.25rem;
-}
 [data-appearance="bondi"] .brand {
   color: var(--paper);
   font-family: var(--display);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: .075em;
-  text-shadow: 0 1px #d5ffff80;
 }
 [data-appearance="bondi"] .site-header nav { gap: .55rem; }
 [data-appearance="bondi"] .site-header nav a,
 [data-appearance="bondi"] .appearance-switch button {
   justify-content: center;
-  color: #0a475c;
-  font-weight: 700;
+  color: var(--paper);
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+  border-radius: .625rem;
   font-size: .85rem;
-  background: var(--key);
-  box-shadow: var(--key-edge);
-  border: 1px solid #bdf5f6;
-  border-radius: .7rem;
+  font-weight: 500;
   min-height: 42px;
   padding: .6rem .9rem;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
 }
 [data-appearance="bondi"] .site-header nav a:hover,
-[data-appearance="bondi"] .appearance-switch button:hover { filter: brightness(1.07); }
+[data-appearance="bondi"] .appearance-switch button:hover { background: rgb(255 255 255 / 70%); }
 [data-appearance="bondi"] .site-header nav a[aria-current="page"],
 [data-appearance="bondi"] .appearance-switch button[aria-pressed="true"] {
-  background: var(--key-active);
+  background: var(--accent);
   color: white;
-  box-shadow: inset 0 1px 3px #003e5280, 0 1px 0 #63cad5;
-  border-color: #b7f4f4;
+  border-color: rgb(255 255 255 / 35%);
 }
 [data-appearance="bondi"] .appearance-switch {
   gap: .25rem;
-  border: 1px solid #08637555;
-  border-radius: .95rem;
-  background: #08637530;
-  box-shadow: inset 0 1px 4px #06465335;
-  padding: .25rem .25rem .42rem;
+  border: 1px solid var(--glass-edge);
+  border-radius: .85rem;
+  background: rgb(255 255 255 / 20%);
+  padding: .25rem;
 }
 [data-appearance="bondi"] .appearance-switch button[data-appearance-choice="bondi"]::before { display: none; }
-[data-appearance="bondi"] :is(a, button):focus-visible { outline-color: #003949; }
+[data-appearance="bondi"] :is(a, button):focus-visible { outline-color: var(--accent); }
 
 [data-appearance="bondi"] .hero {
   padding-block: clamp(1.65rem, 4vw, 3.2rem) .5rem;
 }
 [data-appearance="bondi"] .hero h1 {
   font-size: clamp(3.2rem, 8.6vw, 7rem);
-  font-weight: 900;
+  font-weight: 600;
   line-height: 1.02;
-  letter-spacing: -.065em;
-  text-shadow: 0 1px #a5f2ee85;
+  letter-spacing: -.03em;
 }
 [data-appearance="bondi"] .hero h1 > .wordmark {
   display: inline-flex;
@@ -119,10 +80,10 @@
   content: "";
   width: .59em;
   height: .59em;
-  margin-right: .19em;
-  border: .035em solid var(--accent);
+  margin-right: .25em;
+  border: .025em solid var(--accent);
   border-radius: 50%;
-  background: linear-gradient(57deg, var(--accent) 50%, transparent 50%);
+  background: linear-gradient(60deg, var(--accent) 50%, transparent 50%);
 }
 [data-appearance="bondi"] .wordmark > span {
   display: inline;
@@ -132,29 +93,21 @@
   transform: none;
 }
 [data-appearance="bondi"] .hero-subtitle {
-  color: var(--paper);
-  font-weight: 700;
+  color: var(--accent);
+  font-weight: 500;
   font-size: clamp(.85rem, 2vw, 1.25rem);
-  letter-spacing: .13em;
+  letter-spacing: .07em;
   margin-top: .5em;
+  text-transform: none;
 }
 [data-appearance="bondi"] .montage-intro p {
-  color: var(--paper);
+  color: var(--muted);
   font-size: clamp(.95rem, 2.8vw, 1.1rem);
-  font-weight: 600;
-  text-shadow: 0 1px #d5ffff99;
   margin-top: .85rem;
 }
-[data-appearance="bondi"] .store-link {
-  padding: .35rem;
-  border-radius: .85rem;
-  background: var(--key);
-  box-shadow: var(--key-edge);
-}
-[data-appearance="bondi"] .store-link img { border-radius: .5rem; }
-[data-appearance="bondi"] .store-link:hover { filter: brightness(1.08); }
+[data-appearance="bondi"] .store-link { border-radius: .5rem; }
+[data-appearance="bondi"] .store-link:hover { opacity: .8; }
 
-/* Each viewfinder sits inside a recessed opening in the translucent casing. */
 [data-appearance="bondi"] .memory-montage {
   width: min(100% - 1.5rem, 100rem);
   background: transparent;
@@ -162,53 +115,22 @@
 }
 [data-appearance="bondi"] .memory-montage::after { background: none; }
 [data-appearance="bondi"] :is(.blue-memory, .memory-plane, .memory-flight-card) {
-  --rim: clamp(5px, .7vw, 11px);
-  --corner: clamp(.85rem, 1.7vw, 1.4rem);
-  border: 1px solid #08738680;
-  border-radius: var(--corner);
-  padding: var(--rim);
-  background: linear-gradient(155deg, #006274b8 0%, #159caaa8 40%, #49c9cfb0 67%, #b4f8efc9 100%);
-  box-shadow:
-    0 1px 1px #b3fffac9,
-    0 -1px 1px #00657980,
-    inset 0 3px 4px #0044568c,
-    inset 2px 0 3px #046b7b73,
-    inset 0 -2px 3px #d6fff5c9;
+  border: 1px solid rgb(255 255 255 / 55%);
+  border-radius: clamp(.65rem, 1.2vw, .875rem);
+  box-shadow: 0 .65rem 2rem rgb(10 61 77 / 15%);
 }
 [data-appearance="bondi"] .blue-memory {
-  --rim: clamp(8px, 1vw, 15px);
-  --corner: clamp(1.05rem, 2.2vw, 1.85rem);
-}
-[data-appearance="bondi"] :is(.blue-memory, .memory-plane, .memory-flight-card) :is(video, img) {
-  border-radius: max(4px, calc(var(--corner) - var(--rim)));
-}
-/* The shadow falls into the screen opening, with a turquoise highlight along its lower lip. */
-[data-appearance="bondi"] :is(.blue-memory, .memory-plane, .memory-flight-card)::after {
-  content: "";
-  position: absolute;
-  inset: var(--rim);
-  border-radius: max(4px, calc(var(--corner) - var(--rim)));
-  border: 1px solid #003d4a9c;
-  border-bottom-color: #b7f5e98c;
-  box-shadow: inset 0 3px 6px #002b39a8, inset 2px 0 5px #003d4a75, inset 0 -1px 2px #c5fdf45e;
-  pointer-events: none;
+  box-shadow: 0 1rem 2.5rem rgb(10 61 77 / 18%);
 }
 
 [data-appearance="bondi"] .prose {
   margin-block: 2rem;
   padding: clamp(1.25rem, 5vw, 3rem);
-  background: linear-gradient(135deg, #e1fbfaeb, #afe6e9ed);
-  border: 1px solid #e8ffff;
-  border-radius: 1.4rem;
-  box-shadow: inset 0 1px 2px white, 0 .5rem 1.5rem #00556155;
+  background: rgb(255 255 255 / 46%);
+  border: 1px solid var(--glass-edge);
+  border-radius: .875rem;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
 }
-[data-appearance="bondi"] .prose h1 { font-weight: 800; }
-[data-appearance="bondi"] .prose h2 { font-weight: 700; }
-
-@media (max-width: 46rem) {
-  [data-appearance="bondi"] .site-header { gap: .6rem; padding-block: .6rem .8rem; }
-  [data-appearance="bondi"] .site-header nav { gap: .35rem; }
-  [data-appearance="bondi"] .site-header nav a { min-height: 40px; padding-inline: .55rem; font-size: .76rem; }
-  [data-appearance="bondi"] .hero h1 { font-size: clamp(2.85rem, 12vw, 5rem); }
-  [data-appearance="bondi"] .memory-montage { width: calc(100% - 1.5rem); }
-}
+[data-appearance="bondi"] .prose h1 { font-weight: 600; }
+[data-appearance="bondi"] .prose h2 { font-weight: 600; }
