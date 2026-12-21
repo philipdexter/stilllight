@@ -71,26 +71,18 @@
   letter-spacing: -.03em;
 }
 [data-appearance="bondi"] .hero h1 > .wordmark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  letter-spacing: inherit;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
 }
 [data-appearance="bondi"] .wordmark::before {
   content: "";
+  display: inline-block;
+  vertical-align: .04em;
   width: .59em;
   height: .59em;
   margin-right: .25em;
   border: .025em solid var(--accent);
   border-radius: 50%;
   background: linear-gradient(60deg, var(--accent) 50%, transparent 50%);
-}
-[data-appearance="bondi"] .wordmark > span {
-  display: inline;
-  font-size: inherit;
-  line-height: inherit;
-  margin: 0;
-  transform: none;
 }
 [data-appearance="bondi"] .hero-subtitle {
   color: var(--accent);
