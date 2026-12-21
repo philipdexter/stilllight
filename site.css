@@ -102,7 +102,7 @@ h1, h2 {
   line-height: 1.05;
 }
 
-.hero h1 > .wordmark { display: block; width: fit-content; margin-inline: auto; }
+.hero h1 > .wordmark { display: block; width: fit-content; margin-inline: auto; touch-action: manipulation; }
 
 .hero-subtitle {
   display: block;
@@ -176,6 +176,20 @@ h1, h2 {
 .appearance-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .site-header nav { margin-left: auto; }
 
-@media (max-width: 48rem), (hover: none) and (pointer: coarse) {
-  .appearance-switch { display: none; }
+@media (max-width: 48rem) {
+  .site-header { flex-wrap: wrap; }
+  .site-header:has(.appearance-switch:not([hidden])) {
+    row-gap: .4rem;
+    padding-block: .5rem;
+  }
+  .appearance-switch:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+  }
+  .site-header .appearance-switch:not([hidden]) button {
+    min-width: 0;
+    min-height: 44px;
+    padding-inline: .2rem;
+  }
 }

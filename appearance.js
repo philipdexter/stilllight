@@ -1,7 +1,6 @@
 (() => {
   const root = document.documentElement;
   const storageKey = "stilllight-appearance";
-  const mobile = matchMedia("(max-width: 48rem), (hover: none) and (pointer: coarse)");
   const themeColors = {
     modern: "#100e0d",
     bondi: "#2ea8b8",
@@ -16,7 +15,7 @@
   } catch {
     // The switch still works when browser storage is unavailable.
   }
-  root.dataset.appearance = mobile.matches ? "modern" : preference;
+  root.dataset.appearance = preference;
 
   document.addEventListener("DOMContentLoaded", () => {
     const switcher = document.querySelector(".appearance-switch");
@@ -25,17 +24,53 @@
     const themeColor = document.querySelector('meta[name="theme-color"]');
 
     function updateAppearance() {
-      const appearance = mobile.matches ? "modern" : preference;
-      root.dataset.appearance = appearance;
-      themeColor.content = themeColors[appearance];
+      root.dataset.appearance = preference;
+      themeColor.content = themeColors[preference];
       buttons.forEach(button => {
-        button.setAttribute("aria-pressed", String(button.dataset.appearanceChoice === appearance));
+        button.setAttribute("aria-pressed", String(button.dataset.appearanceChoice === preference));
       });
     }
 
     if (trigger) {
-      trigger.addEventListener("dblclick", () => {
-        if (!mobile.matches) switcher.hidden = !switcher.hidden;
+      let touchStart;
+      let previousTap;
+      let lastTouchToggle = -Infinity;
+      const tapDelay = 450;
+
+      function toggle() {
+        switcher.hidden = !switcher.hidden;
+      }
+
+      trigger.addEventListener("dblclick", event => {
+        // Touch browsers can also emit a synthetic double-click after two taps.
+        if (event.timeStamp - lastTouchToggle > tapDelay) toggle();
+      });
+
+      trigger.addEventListener("pointerdown", event => {
+        if (event.pointerType === "touch" && event.isPrimary) touchStart = event;
+      });
+      trigger.addEventListener("pointercancel", () => {
+        touchStart = undefined;
+        previousTap = undefined;
+      });
+      trigger.addEventListener("pointerup", event => {
+        if (event.pointerType !== "touch" || !event.isPrimary || !touchStart) return;
+        const validTap = event.pointerId === touchStart.pointerId &&
+          event.timeStamp - touchStart.timeStamp <= tapDelay &&
+          Math.hypot(event.clientX - touchStart.clientX, event.clientY - touchStart.clientY) <= 15;
+        touchStart = undefined;
+        if (!validTap) {
+          previousTap = undefined;
+          return;
+        }
+        if (previousTap && event.timeStamp - previousTap.timeStamp <= tapDelay &&
+            Math.hypot(event.clientX - previousTap.clientX, event.clientY - previousTap.clientY) <= 40) {
+          previousTap = undefined;
+          lastTouchToggle = event.timeStamp;
+          toggle();
+        } else {
+          previousTap = event;
+        }
       });
     }
 
@@ -57,12 +92,6 @@
       }
     });
 
-    function updateForViewport() {
-      switcher.hidden = true;
-      updateAppearance();
-    }
-
-    mobile.addEventListener("change", updateForViewport);
-    updateForViewport();
+    updateAppearance();
   });
 })();
