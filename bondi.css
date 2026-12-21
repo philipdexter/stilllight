@@ -158,6 +158,7 @@
 [data-appearance="bondi"] .memory-montage {
   width: min(100% - 1.5rem, 100rem);
   background: transparent;
+  overflow: clip visible;
   margin-bottom: 1.2rem;
 }
 [data-appearance="bondi"] .memory-montage::after { background: none; }
