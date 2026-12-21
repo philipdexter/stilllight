@@ -1,0 +1,33 @@
+.memory-plane video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.memory-montage[data-animating] .memory-plane {
+  animation: memory-emerge 2.8s cubic-bezier(.2, .65, .25, 1) both;
+  animation-delay: calc(var(--delay) + .4s);
+  will-change: left, top, transform, opacity;
+}
+
+@keyframes memory-emerge {
+  from {
+    opacity: 0;
+    left: clamp(40%, var(--left), 60%);
+    top: clamp(38%, var(--top), 62%);
+    transform: translate(-50%, -50%) rotate(calc(var(--tilt) * .25)) scale(.48);
+    filter: brightness(.55);
+  }
+  to {
+    opacity: var(--opacity);
+    left: var(--left);
+    top: var(--top);
+    transform: translate(-50%, -50%) rotate(var(--tilt)) scale(1);
+    filter: brightness(var(--light));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .memory-montage[data-animating] .memory-plane { animation: none; }
+}

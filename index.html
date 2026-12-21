@@ -8,8 +8,9 @@
   <title>Stilllight Home Video</title>
   <link rel="stylesheet" href="site.css">
   <link rel="stylesheet" href="montage.css?v=store-above">
+  <link rel="stylesheet" href="memory-fade.css">
   <script>document.documentElement.classList.add("montage-script");</script>
-  <script defer src="montage.js?v=steady-slower"></script>
+  <script defer src="memory-fade.js"></script>
 </head>
 <body class="montage-page">
   <header class="site-header shell">
@@ -31,42 +32,25 @@
 
     <section class="memory-montage" aria-label="A home movie through the years">
       <div class="memory-plane memory-rain">
-        <img src="assets/flashback/moment-0-short.webp" alt="A childhood afternoon in the rain" width="640" height="480">
+        <video poster="assets/flashback/moment-0-short.webp" src="assets/flashback/moment-0-short.mp4" muted playsinline preload="auto" aria-label="A childhood afternoon in the rain"></video>
       </div>
       <div class="memory-plane memory-lake">
-        <img src="assets/flashback/moment-1-short.webp" alt="A smile by the lake" width="640" height="480">
+        <video poster="assets/flashback/moment-1-short.webp" src="assets/flashback/moment-1-short.mp4" muted playsinline preload="auto" aria-label="A smile by the lake"></video>
       </div>
       <div class="memory-plane memory-bike">
-        <img src="assets/flashback/moment-2-v2.webp" alt="Wheeling a bicycle home" width="640" height="480">
+        <video poster="assets/flashback/moment-2-v2.webp" src="assets/flashback/moment-2-v2.mp4" muted playsinline preload="auto" aria-label="Wheeling a bicycle home"></video>
       </div>
       <div class="memory-plane memory-candle">
-        <img src="assets/flashback/moment-3-v2.webp" alt="A birthday wish" width="640" height="480">
+        <video poster="assets/flashback/moment-3-v2.webp" src="assets/flashback/moment-3-v2-trimmed.mp4" muted playsinline preload="auto" aria-label="A birthday wish"></video>
       </div>
       <div class="memory-plane memory-kitchen">
-        <img src="assets/flashback/moment-5-short.webp" alt="A smile in the kitchen doorway" width="640" height="480">
+        <video poster="assets/flashback/moment-5-short.webp" src="assets/flashback/moment-5-short.mp4" muted playsinline preload="auto" aria-label="A smile in the kitchen doorway"></video>
       </div>
 
       <div class="blue-memory">
         <video poster="assets/flashback/moment-4-long.webp" src="assets/flashback/moment-4-long.mp4" muted playsinline preload="auto" aria-label="Blue hour, looking out the window on the way home"></video>
       </div>
 
-      <div class="memory-flight" aria-hidden="true">
-        <div class="memory-flight-card memory-rain">
-          <video poster="assets/flashback/moment-0-short.webp" src="assets/flashback/moment-0-short.mp4" muted playsinline preload="auto"></video>
-        </div>
-        <div class="memory-flight-card memory-lake">
-          <video poster="assets/flashback/moment-1-short.webp" src="assets/flashback/moment-1-short.mp4" muted playsinline preload="auto"></video>
-        </div>
-        <div class="memory-flight-card memory-bike">
-          <video poster="assets/flashback/moment-2-v2.webp" src="assets/flashback/moment-2-v2.mp4" muted playsinline preload="auto"></video>
-        </div>
-        <div class="memory-flight-card memory-candle">
-          <video poster="assets/flashback/moment-3-v2.webp" src="assets/flashback/moment-3-v2-trimmed.mp4" muted playsinline preload="auto"></video>
-        </div>
-        <div class="memory-flight-card memory-kitchen">
-          <video poster="assets/flashback/moment-5-short.webp" src="assets/flashback/moment-5-short.mp4" muted playsinline preload="auto"></video>
-        </div>
-      </div>
     </section>
 
   </main>
