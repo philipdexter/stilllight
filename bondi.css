@@ -1,0 +1,198 @@
+/* The Bondi Blue skin uses the same circuit-board artwork and colors as the iOS app. */
+:root[data-appearance="bondi"] {
+  color-scheme: light;
+  --ink: #abe0e6;
+  --paper: #0a3d4d;
+  --accent: #05596e;
+  --muted: #164b59;
+  --line: rgb(31 110 125 / 35%);
+  --display: "Avenir Next", Avenir, "Trebuchet MS", system-ui, sans-serif;
+  --mono: var(--display);
+  --key: linear-gradient(#fff 0%, #c7f0f2 24%, #7bc5d1 72%, #e3faf7 100%);
+  --key-active: linear-gradient(#65d2de 0%, #08768c 47%, #05637c 65%, #2199b0 100%);
+  --key-edge: inset 0 2px 2px #fff, inset 0 -2px 0 #35b5c5, 0 3px 0 #159eaf, 0 5px 8px #07576655;
+  background: #2ea8b8;
+}
+
+[data-appearance="bondi"] body {
+  min-height: 100svh;
+  background: transparent;
+  isolation: isolate;
+}
+
+[data-appearance="bondi"] body::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(135deg, rgb(191 250 250 / 24%), rgb(97 210 219 / 8%) 50%, rgb(166 240 242 / 20%)),
+    url("assets/bondi-circuitry.jpg") center / cover no-repeat;
+  pointer-events: none;
+}
+
+/* Turn the app's portrait casing sideways on landscape screens. */
+@media (orientation: landscape) {
+  [data-appearance="bondi"] body::before {
+    inset: 50% auto auto 50%;
+    width: 100vh;
+    height: 100vw;
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+}
+
+[data-appearance="bondi"] body::after {
+  content: "";
+  position: fixed;
+  z-index: 8;
+  inset: .35rem;
+  border: 2px solid rgb(230 255 255 / 65%);
+  border-bottom-color: #087c8b99;
+  border-right-color: #087c8b77;
+  border-radius: clamp(1.25rem, 3vw, 2.5rem);
+  box-shadow: inset 0 0 0 4px #00647828, 0 0 0 2px #94f5f330;
+  pointer-events: none;
+}
+
+[data-appearance="bondi"] .site-header {
+  border-bottom: 1px solid #ddffff66;
+  min-height: 5.25rem;
+}
+[data-appearance="bondi"] .brand {
+  color: var(--paper);
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: .075em;
+  text-shadow: 0 1px #d5ffff80;
+}
+[data-appearance="bondi"] .site-header nav { gap: .55rem; }
+[data-appearance="bondi"] .site-header nav a,
+[data-appearance="bondi"] .appearance-switch button {
+  justify-content: center;
+  color: #0a475c;
+  font-weight: 700;
+  font-size: .85rem;
+  background: var(--key);
+  box-shadow: var(--key-edge);
+  border: 1px solid #bdf5f6;
+  border-radius: .7rem;
+  min-height: 42px;
+  padding: .6rem .9rem;
+}
+[data-appearance="bondi"] .site-header nav a:hover,
+[data-appearance="bondi"] .appearance-switch button:hover { filter: brightness(1.07); }
+[data-appearance="bondi"] .site-header nav a[aria-current="page"],
+[data-appearance="bondi"] .appearance-switch button[aria-pressed="true"] {
+  background: var(--key-active);
+  color: white;
+  box-shadow: inset 0 1px 3px #003e5280, 0 1px 0 #63cad5;
+  border-color: #b7f4f4;
+}
+[data-appearance="bondi"] .appearance-switch {
+  gap: .25rem;
+  border: 1px solid #08637555;
+  border-radius: .95rem;
+  background: #08637530;
+  box-shadow: inset 0 1px 4px #06465335;
+  padding: .25rem .25rem .42rem;
+}
+[data-appearance="bondi"] .appearance-switch button[data-appearance-choice="bondi"]::before { display: none; }
+[data-appearance="bondi"] :is(a, button):focus-visible { outline-color: #003949; }
+
+[data-appearance="bondi"] .hero {
+  padding-block: clamp(1.65rem, 4vw, 3.2rem) .5rem;
+}
+[data-appearance="bondi"] .hero h1 {
+  font-size: clamp(3.2rem, 8.6vw, 7rem);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -.065em;
+  text-shadow: 0 1px #a5f2ee85;
+}
+[data-appearance="bondi"] .hero h1 > .wordmark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: inherit;
+}
+[data-appearance="bondi"] .wordmark::before {
+  content: "";
+  width: .59em;
+  height: .59em;
+  margin-right: .19em;
+  border: .035em solid var(--accent);
+  border-radius: 50%;
+  background: linear-gradient(57deg, var(--accent) 50%, transparent 50%);
+}
+[data-appearance="bondi"] .wordmark > span {
+  display: inline;
+  font-size: inherit;
+  line-height: inherit;
+  margin: 0;
+  transform: none;
+}
+[data-appearance="bondi"] .hero-subtitle {
+  color: var(--paper);
+  font-weight: 700;
+  font-size: clamp(.85rem, 2vw, 1.25rem);
+  letter-spacing: .13em;
+  margin-top: .5em;
+}
+[data-appearance="bondi"] .montage-intro p {
+  color: var(--paper);
+  font-size: clamp(.95rem, 2.8vw, 1.1rem);
+  font-weight: 600;
+  text-shadow: 0 1px #d5ffff99;
+  margin-top: .85rem;
+}
+[data-appearance="bondi"] .store-link {
+  padding: .35rem;
+  border-radius: .85rem;
+  background: var(--key);
+  box-shadow: var(--key-edge);
+}
+[data-appearance="bondi"] .store-link img { border-radius: .5rem; }
+[data-appearance="bondi"] .store-link:hover { filter: brightness(1.08); }
+
+/* The center video has the recessed bezel of the app's live viewfinder. */
+[data-appearance="bondi"] .memory-montage {
+  width: min(100% - 1.5rem, 100rem);
+  background: radial-gradient(ellipse at 50% 50%, #064b6240, transparent 70%);
+  margin-bottom: 1.2rem;
+}
+[data-appearance="bondi"] .memory-montage::after { background: none; }
+[data-appearance="bondi"] .blue-memory {
+  border: clamp(4px, .7vw, 8px) solid #d6f2ec;
+  border-top-color: #133a43;
+  border-left-color: #60878b;
+  border-right-color: #98c2c3;
+  border-radius: clamp(.85rem, 2vw, 1.6rem);
+  box-shadow: 0 .4rem 1rem #00425366, 0 0 0 1px #00415388, inset 0 0 0 1px #0006;
+}
+[data-appearance="bondi"] .memory-plane,
+[data-appearance="bondi"] .memory-flight-card {
+  border: 3px solid #baf2f1;
+  border-top-color: #e7ffff;
+  border-bottom-color: #3b929e;
+  border-radius: .65rem;
+  box-shadow: 0 .5rem 1.2rem #00455288;
+}
+
+[data-appearance="bondi"] .prose {
+  margin-block: 2rem;
+  padding: clamp(1.25rem, 5vw, 3rem);
+  background: linear-gradient(135deg, #e1fbfaeb, #afe6e9ed);
+  border: 1px solid #e8ffff;
+  border-radius: 1.4rem;
+  box-shadow: inset 0 1px 2px white, 0 .5rem 1.5rem #00556155;
+}
+[data-appearance="bondi"] .prose h1 { font-weight: 800; }
+[data-appearance="bondi"] .prose h2 { font-weight: 700; }
+
+@media (max-width: 46rem) {
+  [data-appearance="bondi"] .site-header { gap: .6rem; padding-block: .6rem .8rem; }
+  [data-appearance="bondi"] .site-header nav { gap: .35rem; }
+  [data-appearance="bondi"] .site-header nav a { min-height: 40px; padding-inline: .55rem; font-size: .76rem; }
+  [data-appearance="bondi"] .hero h1 { font-size: clamp(2.85rem, 12vw, 5rem); }
+  [data-appearance="bondi"] .memory-montage { width: calc(100% - 1.5rem); }
+}
