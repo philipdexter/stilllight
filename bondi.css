@@ -58,7 +58,6 @@
   background: rgb(255 255 255 / 20%);
   padding: .25rem;
 }
-[data-appearance="bondi"] .appearance-switch button[data-appearance-choice="bondi"]::before { display: none; }
 [data-appearance="bondi"] :is(a, button):focus-visible { outline-color: var(--accent); }
 
 [data-appearance="bondi"] .hero {
