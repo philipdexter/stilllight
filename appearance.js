@@ -20,7 +20,7 @@
   document.addEventListener("DOMContentLoaded", () => {
     const switcher = document.querySelector(".appearance-switch");
     const buttons = switcher.querySelectorAll("button");
-    const trigger = document.querySelector(".appearance-trigger");
+    const trigger = document.querySelector(".hero h1 > .wordmark");
     const themeColor = document.querySelector('meta[name="theme-color"]');
 
     function updateAppearance() {
@@ -32,37 +32,22 @@
       });
     }
 
-    function setSwitcherVisible(visible) {
-      switcher.hidden = !visible;
-      if (trigger) trigger.setAttribute("aria-expanded", String(visible));
-    }
-
-    function toggleSwitcher() {
-      if (mobile.matches) return;
-      setSwitcherVisible(switcher.hidden);
-      if (!switcher.hidden) switcher.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
-    }
-
     if (trigger) {
-      trigger.addEventListener("dblclick", toggleSwitcher);
-      trigger.addEventListener("click", event => {
-        if (event.detail === 0) toggleSwitcher();
-      });
-      document.addEventListener("keydown", event => {
-        if (event.key === "Escape" && !switcher.hidden) {
-          setSwitcherVisible(false);
-          trigger.focus({ preventScroll: true });
-        }
+      trigger.addEventListener("dblclick", () => {
+        if (!mobile.matches) switcher.hidden = !switcher.hidden;
       });
     }
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") switcher.hidden = true;
+    });
 
     switcher.addEventListener("click", event => {
       const button = event.target.closest("button[data-appearance-choice]");
       if (!button) return;
       preference = button.dataset.appearanceChoice;
       updateAppearance();
-      setSwitcherVisible(false);
-      if (trigger) trigger.focus({ preventScroll: true });
+      switcher.hidden = true;
       try {
         localStorage.setItem(storageKey, preference);
       } catch {
@@ -71,8 +56,7 @@
     });
 
     function updateForViewport() {
-      setSwitcherVisible(false);
-      if (trigger) trigger.disabled = mobile.matches;
+      switcher.hidden = true;
       updateAppearance();
     }
 
