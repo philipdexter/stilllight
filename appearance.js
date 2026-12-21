@@ -49,6 +49,7 @@
       preference = button.dataset.appearanceChoice;
       updateAppearance();
       switcher.hidden = true;
+      window.getSelection()?.removeAllRanges();
       try {
         localStorage.setItem(storageKey, preference);
       } catch {
