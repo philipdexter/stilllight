@@ -1,5 +1,5 @@
-/* bluuue follows the translucent colors and controls of the iOS app. */
-:root[data-appearance="bondi"] {
+/* Shared translucent typography and controls for bluuue and Frrrut. */
+:root:is([data-appearance="bondi"], [data-appearance="frrrut"]) {
   color-scheme: light;
   --ink: #d1f0f5;
   --paper: #0a3d4d;
@@ -22,15 +22,15 @@
   background-attachment: fixed;
 }
 
-[data-appearance="bondi"] .brand {
+:is([data-appearance="bondi"], [data-appearance="frrrut"]) .brand {
   color: var(--paper);
   font-family: var(--display);
   font-weight: 600;
   letter-spacing: .075em;
 }
-[data-appearance="bondi"] .site-header nav { gap: .55rem; }
-[data-appearance="bondi"] .site-header nav a,
-[data-appearance="bondi"] .appearance-switch button {
+:is([data-appearance="bondi"], [data-appearance="frrrut"]) .site-header nav { gap: .55rem; }
+:is([data-appearance="bondi"], [data-appearance="frrrut"]) .site-header nav a,
+:is([data-appearance="bondi"], [data-appearance="frrrut"]) .appearance-switch button {
   justify-content: center;
   color: var(--paper);
   background: var(--glass);
@@ -43,36 +43,36 @@
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
 }
-[data-appearance="bondi"] .site-header nav a:hover,
-[data-appearance="bondi"] .appearance-switch button:hover { background: rgb(255 255 255 / 70%); }
-[data-appearance="bondi"] .site-header nav a[aria-current="page"],
-[data-appearance="bondi"] .appearance-switch button[aria-pressed="true"] {
+:is([data-appearance="bondi"], [data-appearance="frrrut"]) .site-header nav a:hover,
+:is([data-appearance="bondi"], [data-appearance="frrrut"]) .appearance-switch button:hover { background: rgb(255 255 255 / 70%); }
+:is([data-appearance="bondi"], [data-appearance="frrrut"]) .site-header nav a[aria-current="page"],
+:is([data-appearance="bondi"], [data-appearance="frrrut"]) .appearance-switch button[aria-pressed="true"] {
   background: var(--accent);
   color: white;
   border-color: rgb(255 255 255 / 35%);
 }
-[data-appearance="bondi"] .appearance-switch {
+:is([data-appearance="bondi"], [data-appearance="frrrut"]) .appearance-switch {
   gap: .25rem;
   border: 1px solid var(--glass-edge);
   border-radius: .85rem;
   background: rgb(255 255 255 / 20%);
   padding: .25rem;
 }
-[data-appearance="bondi"] :is(a, button):focus-visible { outline-color: var(--accent); }
+:is([data-appearance="bondi"], [data-appearance="frrrut"]) :is(a, button):focus-visible { outline-color: var(--accent); }
 
-[data-appearance="bondi"] .hero {
+:is([data-appearance="bondi"], [data-appearance="frrrut"]) .hero {
   padding-block: clamp(1.65rem, 4vw, 3.2rem) .5rem;
 }
-[data-appearance="bondi"] .hero h1 {
+:is([data-appearance="bondi"], [data-appearance="frrrut"]) .hero h1 {
   font-size: clamp(3.2rem, 8.6vw, 7rem);
   font-weight: 600;
   line-height: 1.02;
   letter-spacing: -.03em;
 }
-[data-appearance="bondi"] .hero h1 > .wordmark {
+:is([data-appearance="bondi"], [data-appearance="frrrut"]) .hero h1 > .wordmark {
   font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
 }
-data-appearance="bondi"] .hero-subtitle {
+:is([data-appearance="bondi"], [data-appearance="frrrut"]) .hero-subtitle {
   color: var(--accent);
   font-weight: 500;
   font-size: clamp(.85rem, 2vw, 1.25rem);
@@ -80,30 +80,30 @@ data-appearance="bondi"] .hero-subtitle {
   margin-top: .5em;
   text-transform: none;
 }
-[data-appearance="bondi"] .montage-intro p {
+:is([data-appearance="bondi"], [data-appearance="frrrut"]) .montage-intro p {
   color: var(--muted);
   font-size: clamp(.95rem, 2.8vw, 1.1rem);
   margin-top: .85rem;
 }
-[data-appearance="bondi"] .store-link { border-radius: .5rem; }
-[data-appearance="bondi"] .store-link:hover { opacity: .8; }
+:is([data-appearance="bondi"], [data-appearance="frrrut"]) .store-link { border-radius: .5rem; }
+:is([data-appearance="bondi"], [data-appearance="frrrut"]) .store-link:hover { opacity: .8; }
 
-[data-appearance="bondi"] .memory-montage {
+:is([data-appearance="bondi"], [data-appearance="frrrut"]) .memory-montage {
   width: min(100% - 1.5rem, 100rem);
   background: transparent;
   margin-bottom: 1.2rem;
 }
-[data-appearance="bondi"] .memory-montage::after { background: none; }
-[data-appearance="bondi"] :is(.blue-memory, .memory-plane, .memory-flight-card) {
+:is([data-appearance="bondi"], [data-appearance="frrrut"]) .memory-montage::after { background: none; }
+:is([data-appearance="bondi"], [data-appearance="frrrut"]) :is(.blue-memory, .memory-plane, .memory-flight-card) {
   border: 1px solid rgb(255 255 255 / 55%);
   border-radius: clamp(.65rem, 1.2vw, .875rem);
   box-shadow: 0 .65rem 2rem rgb(10 61 77 / 15%);
 }
-[data-appearance="bondi"] .blue-memory {
+:is([data-appearance="bondi"], [data-appearance="frrrut"]) .blue-memory {
   box-shadow: 0 1rem 2.5rem rgb(10 61 77 / 18%);
 }
 
-[data-appearance="bondi"] .prose {
+:is([data-appearance="bondi"], [data-appearance="frrrut"]) .prose {
   margin-block: 2rem;
   padding: clamp(1.25rem, 5vw, 3rem);
   background: rgb(255 255 255 / 46%);
@@ -112,5 +112,5 @@ data-appearance="bondi"] .hero-subtitle {
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
 }
-[data-appearance="bondi"] .prose h1 { font-weight: 600; }
-[data-appearance="bondi"] .prose h2 { font-weight: 600; }
+:is([data-appearance="bondi"], [data-appearance="frrrut"]) .prose h1 { font-weight: 600; }
+:is([data-appearance="bondi"], [data-appearance="frrrut"]) .prose h2 { font-weight: 600; }

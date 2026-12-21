@@ -2,10 +2,16 @@
   const root = document.documentElement;
   const storageKey = "stilllight-appearance";
   const mobile = matchMedia("(max-width: 48rem), (hover: none) and (pointer: coarse)");
+  const themeColors = {
+    modern: "#100e0d",
+    bondi: "#d1f0f5",
+    frrrut: "#87d6ff"
+  };
   let preference = "modern";
 
   try {
-    if (localStorage.getItem(storageKey) === "bondi") preference = "bondi";
+    const saved = localStorage.getItem(storageKey);
+    if (Object.hasOwn(themeColors, saved)) preference = saved;
   } catch {
     // The switch still works when browser storage is unavailable.
   }
@@ -20,7 +26,7 @@
       const appearance = mobile.matches ? "modern" : preference;
       root.dataset.appearance = appearance;
       switcher.hidden = mobile.matches;
-      themeColor.content = appearance === "bondi" ? "#d1f0f5" : "#100e0d";
+      themeColor.content = themeColors[appearance];
       buttons.forEach(button => {
         button.setAttribute("aria-pressed", String(button.dataset.appearanceChoice === appearance));
       });

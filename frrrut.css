@@ -1,0 +1,100 @@
+/* The app's Frrrut appearance brings sky blue, lime green and glossy bubbles. */
+:root[data-appearance="frrrut"] {
+  --ink: #d6f5e0;
+  --paper: #0a3b4f;
+  --accent: #034f91;
+  --muted: #1f5763;
+  --line: rgb(20 107 125 / 25%);
+  --aero-border: linear-gradient(135deg, white, #51b3cf, white);
+  --aero-gloss: linear-gradient(#fff, #dbfaff 47%, #8fd1eb 49%, #cff5f0);
+  --aero-selected: linear-gradient(#3882c7, #145ea3 47%, #054082 49%, #0a66a3);
+  background: #d6f5e0;
+}
+
+[data-appearance="frrrut"] body {
+  min-height: 100svh;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at top right, rgb(255 255 255 / 90%), transparent 42%),
+    linear-gradient(#87d6ff, #ccf5ff 35%, #a8e8f0 67%, #a6e361);
+  background-attachment: fixed;
+}
+
+.frrrut-bubbles { display: none; }
+[data-appearance="frrrut"] .frrrut-bubbles {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.frrrut-bubbles i {
+  --size: 3rem;
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  transform: translate(-50%, -50%);
+  border: max(1px, calc(var(--size) * .018)) solid rgb(255 255 255 / 85%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 255 255 / 55%), rgb(69 196 240 / 12%) 45%, rgb(69 196 240 / 45%) 80%, rgb(255 255 255 / 90%));
+  box-shadow: inset -.15rem -.15rem .5rem rgb(74 174 222 / 35%), 0 .25rem .8rem rgb(74 174 222 / 12%);
+}
+.frrrut-bubbles i::before,
+.frrrut-bubbles i::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  transform: rotate(-40deg);
+}
+.frrrut-bubbles i::before {
+  top: 15%; left: 13%; width: 42%; height: 22%;
+  background: linear-gradient(white, rgb(255 255 255 / 20%));
+}
+.frrrut-bubbles i::after {
+  bottom: 14%; right: 17%; width: 26%; height: 9%;
+  background: rgb(255 255 255 / 65%);
+}
+.frrrut-bubbles i:nth-child(1) { --size: clamp(9rem, 17vw, 15rem); left: 92%; top: 17%; }
+.frrrut-bubbles i:nth-child(2) { --size: clamp(6rem, 11vw, 10rem); left: 4%; top: 78%; }
+.frrrut-bubbles i:nth-child(3) { --size: clamp(3rem, 5vw, 5rem); left: 80%; top: 87%; }
+.frrrut-bubbles i:nth-child(4) { --size: clamp(1.7rem, 3vw, 3rem); left: 68%; top: 92%; }
+.frrrut-bubbles i:nth-child(5) { --size: 1.5rem; left: 13%; top: 12%; }
+
+[data-appearance="frrrut"] .site-header nav a,
+[data-appearance="frrrut"] .appearance-switch button {
+  border-radius: 1.2rem;
+  border-color: rgb(31 120 166 / 65%);
+  background: var(--aero-gloss);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 85%), 0 1px 3px rgb(8 77 102 / 20%);
+}
+[data-appearance="frrrut"] .site-header nav a:hover,
+[data-appearance="frrrut"] .appearance-switch button:hover { background: var(--aero-gloss); filter: brightness(1.07); }
+[data-appearance="frrrut"] .site-header nav a[aria-current="page"],
+[data-appearance="frrrut"] .appearance-switch button[aria-pressed="true"] {
+  background: var(--aero-selected);
+  border-color: #1f78a6;
+  color: white;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 50%), 0 1px 3px rgb(8 77 102 / 20%);
+}
+[data-appearance="frrrut"] .appearance-switch {
+  background: linear-gradient(135deg, rgb(255 255 255 / 82%), rgb(171 227 247 / 84%), rgb(194 240 148 / 76%));
+  border: 1px solid white;
+  border-radius: 1.5rem;
+  box-shadow: 0 3px 8px rgb(15 89 107 / 18%);
+}
+
+[data-appearance="frrrut"] :is(.blue-memory, .memory-plane, .memory-flight-card) {
+  border: 3px solid transparent;
+  border-radius: .875rem;
+  background: linear-gradient(#10242b, #10242b) padding-box, var(--aero-border) border-box;
+  box-shadow: 0 .6rem 1.8rem rgb(3 79 145 / 25%);
+}
+[data-appearance="frrrut"] .blue-memory { box-shadow: 0 1rem 2.5rem rgb(3 79 145 / 25%); }
+[data-appearance="frrrut"] .prose {
+  background: linear-gradient(135deg, rgb(255 255 255 / 82%), rgb(171 227 247 / 84%), rgb(194 240 148 / 76%)) padding-box, var(--aero-border) border-box;
+  border: 2px solid transparent;
+  border-radius: 1.5rem;
+  box-shadow: 0 3px 8px rgb(15 89 107 / 22%);
+}
