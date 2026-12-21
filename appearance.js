@@ -20,15 +20,39 @@
   document.addEventListener("DOMContentLoaded", () => {
     const switcher = document.querySelector(".appearance-switch");
     const buttons = switcher.querySelectorAll("button");
+    const trigger = document.querySelector(".appearance-trigger");
     const themeColor = document.querySelector('meta[name="theme-color"]');
 
     function updateAppearance() {
       const appearance = mobile.matches ? "modern" : preference;
       root.dataset.appearance = appearance;
-      switcher.hidden = mobile.matches;
       themeColor.content = themeColors[appearance];
       buttons.forEach(button => {
         button.setAttribute("aria-pressed", String(button.dataset.appearanceChoice === appearance));
+      });
+    }
+
+    function setSwitcherVisible(visible) {
+      switcher.hidden = !visible;
+      if (trigger) trigger.setAttribute("aria-expanded", String(visible));
+    }
+
+    function toggleSwitcher() {
+      if (mobile.matches) return;
+      setSwitcherVisible(switcher.hidden);
+      if (!switcher.hidden) switcher.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+    }
+
+    if (trigger) {
+      trigger.addEventListener("dblclick", toggleSwitcher);
+      trigger.addEventListener("click", event => {
+        if (event.detail === 0) toggleSwitcher();
+      });
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && !switcher.hidden) {
+          setSwitcherVisible(false);
+          trigger.focus({ preventScroll: true });
+        }
       });
     }
 
@@ -37,6 +61,8 @@
       if (!button) return;
       preference = button.dataset.appearanceChoice;
       updateAppearance();
+      setSwitcherVisible(false);
+      if (trigger) trigger.focus({ preventScroll: true });
       try {
         localStorage.setItem(storageKey, preference);
       } catch {
@@ -44,7 +70,13 @@
       }
     });
 
-    mobile.addEventListener("change", updateAppearance);
-    updateAppearance();
+    function updateForViewport() {
+      setSwitcherVisible(false);
+      if (trigger) trigger.disabled = mobile.matches;
+      updateAppearance();
+    }
+
+    mobile.addEventListener("change", updateForViewport);
+    updateForViewport();
   });
 })();

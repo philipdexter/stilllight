@@ -104,6 +104,19 @@ h1, h2 {
 
 .hero h1 > .wordmark { display: block; }
 
+.appearance-trigger {
+  margin-inline: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: default;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.appearance-trigger:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+
 .hero-subtitle {
   display: block;
   margin-top: .75em;
