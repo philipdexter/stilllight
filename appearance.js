@@ -7,7 +7,7 @@
     frrrut: "#87d6ff",
     hour: "#111726"
   };
-  let preference = "modern";
+  let preference = "hour";
 
   try {
     const saved = localStorage.getItem(storageKey);
